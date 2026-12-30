@@ -1,0 +1,652 @@
+/* ==========================================================
+   K&D MOMENTS – ETERNAL LOVE
+   Luxury Romantic Design System
+   ========================================================== */
+
+:root {
+  /* Primary Colors */
+  --champagne-gold: #D4AF37;
+  --romantic-ivory: #FFF9F0;
+  --deep-burgundy: #58152D;
+  --rose-red: #A8324A;
+  --blush-pink: #F2C6CC;
+  --dark-romantic: #24131B;
+
+  /* Supporting Colors */
+  --antique-gold: #B08D57;
+  --soft-cream: #F5EBDD;
+  --light-champagne: #EAD7A1;
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-body: 'Lora', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shadows */
+  --shadow-gold-glow: 0 0 28px rgba(212, 175, 55, 0.35), 0 0 60px rgba(212, 175, 55, 0.14);
+  --shadow-card: 0 18px 45px rgba(36, 19, 27, 0.12), 0 4px 12px rgba(36, 19, 27, 0.06);
+  --shadow-polaroid: 0 14px 30px rgba(36, 19, 27, 0.16), 0 4px 10px rgba(36, 19, 27, 0.09);
+  --shadow-polaroid-hover: 0 26px 52px rgba(36, 19, 27, 0.24), 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: var(--dark-romantic);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--dark-romantic);
+  background-color: var(--dark-romantic);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--champagne-gold);
+  outline-offset: 3px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--soft-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--antique-gold), var(--champagne-gold));
+  border-radius: 4px;
+}
+
+/* Utility classes */
+.font-script {
+  font-family: var(--font-script);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* ==========================================================
+   Paper & Velvet Textures (pure CSS subtle grain)
+   ========================================================== */
+.paper-texture {
+  background-color: var(--romantic-ivory);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(234, 215, 161, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(242, 198, 204, 0.2) 0%, transparent 50%),
+    radial-gradient(rgba(176, 141, 87, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, var(--romantic-ivory) 0%, var(--soft-cream) 52%, var(--romantic-ivory) 100%);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #B08D57 0%,
+    #EAD7A1 32%,
+    #D4AF37 52%,
+    #FFF4D2 70%,
+    #B08D57 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* ==========================================================
+   Front Page Atmosphere
+   ========================================================== */
+.front-stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(168, 50, 74, 0.28) 0%, rgba(88, 21, 45, 0.85) 45%, var(--dark-romantic) 88%);
+  color: var(--romantic-ivory);
+}
+
+.light-rays {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 165deg at 50% 46%,
+      transparent 0deg,
+      rgba(212, 175, 55, 0.08) 12deg,
+      transparent 28deg,
+      rgba(234, 215, 161, 0.06) 50deg,
+      transparent 70deg,
+      rgba(212, 175, 55, 0.07) 105deg,
+      transparent 130deg,
+      rgba(242, 198, 204, 0.04) 170deg,
+      transparent 200deg,
+      rgba(212, 175, 55, 0.07) 245deg,
+      transparent 280deg,
+      rgba(234, 215, 161, 0.05) 320deg,
+      transparent 360deg
+    );
+  filter: blur(18px);
+  opacity: 0.7;
+  animation: slowRotateRays 60s linear infinite;
+}
+
+.light-rays--intense {
+  opacity: 1;
+  filter: blur(12px);
+  transition: opacity 0.9s ease;
+}
+
+@keyframes slowRotateRays {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.opening-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 249, 240, 0.96) 0%, rgba(234, 215, 161, 0.85) 32%, rgba(212, 175, 55, 0.45) 62%, transparent 100%);
+}
+
+/* Luxury CTA Button */
+.btn-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 38px;
+  border-radius: 999px;
+  border: 1px solid var(--champagne-gold);
+  background: linear-gradient(135deg, rgba(88, 21, 45, 0.92) 0%, rgba(36, 19, 27, 0.96) 100%);
+  color: var(--light-champagne);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 55, 0.22);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(234, 215, 161, 0.28) 50%, transparent 80%);
+  transform: translateX(-100%);
+  transition: transform 0.75s ease;
+}
+
+.btn-luxury:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.025);
+  border-color: var(--light-champagne);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 34px rgba(212, 175, 55, 0.42);
+}
+
+.btn-luxury:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.btn-luxury:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-luxury:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Ivory secondary button */
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--champagne-gold);
+  background: rgba(255, 249, 240, 0.85);
+  color: var(--deep-burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 4px 14px rgba(36, 19, 27, 0.08);
+}
+
+.btn-gold-outline:hover {
+  background: var(--deep-burgundy);
+  color: var(--romantic-ivory);
+  border-color: var(--deep-burgundy);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(88, 21, 45, 0.22);
+}
+
+.btn-burgundy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--champagne-gold);
+  background: linear-gradient(135deg, var(--deep-burgundy) 0%, #3E0F20 100%);
+  color: var(--romantic-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 6px 18px rgba(88, 21, 45, 0.28);
+}
+
+.btn-burgundy:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(88, 21, 45, 0.36), 0 0 16px rgba(212, 175, 55, 0.25);
+}
+
+/* ==========================================================
+   Floating Rose Petals & Golden Dust
+   ========================================================== */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.petal {
+  position: absolute;
+  top: -12%;
+  border-radius: 65% 35% 70% 30% / 55% 45% 55% 45%;
+  opacity: 0;
+  animation: petalFall linear infinite;
+  will-change: transform, opacity;
+}
+
+.petal--dark {
+  background: radial-gradient(circle at 30% 30%, #D96B7F, var(--rose-red) 58%, var(--deep-burgundy) 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.petal--light {
+  background: radial-gradient(circle at 30% 30%, #F9DCE0, var(--blush-pink) 58%, rgba(168, 50, 74, 0.65) 100%);
+  box-shadow: 0 3px 8px rgba(88, 21, 45, 0.12);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  82% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 60px), 112vh, 0) rotate(340deg) rotateX(180deg);
+    opacity: 0;
+  }
+}
+
+.sparkle-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8E1 0%, var(--champagne-gold) 45%, transparent 100%);
+  animation: sparkleFloat ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-22px) scale(1.25);
+    opacity: 0.92;
+  }
+}
+
+.bg-heart {
+  position: absolute;
+  color: rgba(242, 198, 204, 0.14);
+  animation: subtleHeartPulse ease-in-out infinite;
+}
+
+@keyframes subtleHeartPulse {
+  0%, 100% {
+    transform: scale(0.92) translateY(0);
+    opacity: 0.09;
+  }
+  50% {
+    transform: scale(1.06) translateY(-10px);
+    opacity: 0.22;
+  }
+}
+
+/* ==========================================================
+   Ornamental Dividers & Frames
+   ========================================================== */
+.ornate-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px auto;
+  max-width: 340px;
+}
+
+.ornate-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne-gold), transparent);
+}
+
+.card-ornate-frame {
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: inset 0 0 0 6px rgba(255, 249, 240, 0.55), inset 0 0 0 7px rgba(176, 141, 87, 0.26), var(--shadow-card);
+}
+
+.corner-flourish {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.corner-flourish--tl { top: 10px; left: 10px; }
+.corner-flourish--tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.corner-flourish--bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.corner-flourish--br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+/* ==========================================================
+   Scrapbook Collage & Polaroid Frames
+   ========================================================== */
+.collage-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 680px;
+}
+
+.polaroid-frame {
+  position: relative;
+  background: linear-gradient(165deg, #FFFCF7 0%, #FBF3E7 100%);
+  padding: 12px 12px 46px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  box-shadow: var(--shadow-polaroid);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.35s ease;
+  cursor: pointer;
+}
+
+.polaroid-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.polaroid-frame:hover {
+  box-shadow: var(--shadow-polaroid-hover);
+  border-color: var(--champagne-gold);
+}
+
+.polaroid-photo-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--soft-cream);
+  aspect-ratio: 4 / 3;
+}
+
+.polaroid-photo-wrap--hero {
+  aspect-ratio: 4 / 4.25;
+}
+
+.polaroid-photo-wrap--tall {
+  aspect-ratio: 4 / 4.6;
+}
+
+.polaroid-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-frame:hover .polaroid-photo-wrap img {
+  transform: scale(1.045);
+}
+
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 82px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(90deg, rgba(234, 215, 161, 0.72), rgba(212, 175, 55, 0.5), rgba(234, 215, 161, 0.72));
+  border-left: 1px dashed rgba(176, 141, 87, 0.45);
+  border-right: 1px dashed rgba(176, 141, 87, 0.45);
+  box-shadow: 0 2px 5px rgba(36, 19, 27, 0.12);
+  z-index: 4;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+
+.washi-tape--rose {
+  background: linear-gradient(90deg, rgba(242, 198, 204, 0.78), rgba(234, 215, 161, 0.6), rgba(242, 198, 204, 0.78));
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.gold-clip {
+  position: absolute;
+  top: -16px;
+  right: 22px;
+  width: 18px;
+  height: 36px;
+  border: 2.5px solid var(--champagne-gold);
+  border-radius: 10px;
+  border-bottom-color: transparent;
+  box-shadow: 0 2px 5px rgba(36, 19, 27, 0.16);
+  z-index: 5;
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+
+/* Hover action bar on Polaroids */
+.polaroid-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 6;
+}
+
+.polaroid-frame:hover .polaroid-actions,
+.polaroid-frame:focus-within .polaroid-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.polaroid-action-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  background: rgba(36, 19, 27, 0.78);
+  color: var(--romantic-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.polaroid-action-btn:hover {
+  background: var(--rose-red);
+  border-color: var(--light-champagne);
+  transform: scale(1.08);
+}
+
+/* ==========================================================
+   Heart Glow Animation (Closing Section)
+   ========================================================== */
+@keyframes glowingHeartBeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.55)) drop-shadow(0 0 38px rgba(168, 50, 74, 0.35));
+  }
+  18% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.85)) drop-shadow(0 0 54px rgba(168, 50, 74, 0.45));
+  }
+  32% {
+    transform: scale(1.01);
+  }
+  46% {
+    transform: scale(1.06);
+  }
+}
+
+.glowing-heart {
+  animation: glowingHeartBeat 2.8s ease-in-out infinite;
+}
+
+/* Equalizer bars for music pill */
+@keyframes eqBar {
+  0%, 100% { height: 4px; }
+  50% { height: 15px; }
+}
+
+.eq-bar {
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--champagne-gold);
+  animation: eqBar 1s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.85s; }
+.eq-bar:nth-child(3) { animation-delay: 0.38s; animation-duration: 1.15s; }
+.eq-bar:nth-child(4) { animation-delay: 0.12s; animation-duration: 0.95s; }
+
+/* Upload drop zone */
+.upload-dropzone {
+  position: relative;
+  border: 1.5px dashed rgba(212, 175, 55, 0.7);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 249, 240, 0.92), rgba(245, 235, 221, 0.78));
+  transition: all 0.3s ease;
+}
+
+.upload-dropzone--active {
+  border-color: var(--deep-burgundy);
+  background: linear-gradient(145deg, rgba(242, 198, 204, 0.32), rgba(255, 249, 240, 0.96));
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18), 0 12px 28px rgba(88, 21, 45, 0.1);
+  transform: scale(1.01);
+}
+
+/* Love letter lines */
+.letter-paper {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      rgba(176, 141, 87, 0.14) 40px
+    ),
+    linear-gradient(180deg, #FFFCF6 0%, #F7EFE2 100%);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(212, 175, 55, 0.48);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 960px) {
+  .collage-canvas {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .btn-luxury {
+    padding: 13px 28px;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+  }
+
+  .polaroid-frame {
+    padding: 9px 9px 38px 9px;
+  }
+
+  .polaroid-actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
