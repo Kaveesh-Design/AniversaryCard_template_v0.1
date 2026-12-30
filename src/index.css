@@ -667,13 +667,13 @@ body {
    ========================================================== */
 .heart-letter-wrapper {
   position: relative;
-  width: min(100%, 790px);
-  margin: 12px auto 0;
-  aspect-ratio: 800 / 720;
+  width: min(100%, 880px);
+  margin: 14px auto 0;
+  aspect-ratio: 800 / 740;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 13% 14% 19%;
+  padding: 13% 12% 18%;
 }
 
 .heart-letter-svg {
@@ -689,7 +689,7 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 470px;
+  max-width: 540px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -697,46 +697,48 @@ body {
 }
 
 .heart-letter-salutation {
-  margin: 0 0 10px;
-  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-  color: #58152D;
-  line-height: 1.1;
+  margin: 0 0 14px;
+  font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.8));
 }
 
 .heart-letter-paragraphs {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: clamp(0.84rem, 1.45vw, 1.02rem);
-  line-height: 1.54;
+  gap: 14px;
+  font-size: clamp(1.08rem, 2.05vw, 1.38rem);
+  line-height: 1.62;
+  font-weight: 500;
 }
 
 .heart-letter-signoff {
-  margin-top: 14px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
 }
 
 .heart-signoff-label {
   margin: 0;
-  font-size: clamp(0.82rem, 1.3vw, 0.96rem);
-  color: #B08D57;
+  font-size: clamp(1rem, 1.65vw, 1.24rem);
+  color: #F2C6CC;
   font-style: italic;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82);
 }
 
 .heart-signoff-name {
   margin: 0;
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
-  color: #58152D;
-  line-height: 1.08;
+  font-size: clamp(1.95rem, 3.9vw, 2.85rem);
+  line-height: 1.1;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.8));
 }
 
 .heart-wax-seal {
-  margin-top: 4px;
-  width: 30px;
-  height: 30px;
+  margin-top: 6px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #C4465F, #A8324A 52%, #58152D 100%);
   border: 1.5px solid rgba(234, 215, 161, 0.85);
@@ -749,36 +751,36 @@ body {
 
 @media (max-width: 680px) {
   .heart-letter-wrapper {
-    width: calc(100% + 8px);
-    margin-left: -4px;
+    width: calc(100% + 12px);
+    margin-left: -6px;
     aspect-ratio: auto;
-    min-height: 440px;
-    padding: 76px 50px 88px;
+    min-height: 540px;
+    padding: 88px 34px 98px;
   }
   .heart-letter-content {
-    max-width: 82%;
+    max-width: 88%;
   }
   .heart-letter-salutation {
-    font-size: 1.35rem;
-    margin-bottom: 6px;
+    font-size: 1.85rem;
+    margin-bottom: 10px;
   }
   .heart-letter-paragraphs {
-    font-size: 0.7rem;
-    line-height: 1.38;
-    gap: 6px;
+    font-size: 0.94rem;
+    line-height: 1.48;
+    gap: 9px;
   }
   .heart-letter-signoff {
-    margin-top: 8px;
+    margin-top: 12px;
   }
   .heart-signoff-label {
-    font-size: 0.68rem;
+    font-size: 0.85rem;
   }
   .heart-signoff-name {
-    font-size: 1.25rem;
+    font-size: 1.65rem;
   }
   .heart-wax-seal {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
   }
 }
 

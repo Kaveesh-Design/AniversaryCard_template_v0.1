@@ -107,7 +107,7 @@ export default function App() {
         onToggle={handleToggleMusic}
         onVolumeChange={handleVolumeChange}
         onToggleSfx={handleToggleSfx}
-        theme={view === 'front' ? 'dark' : 'light'}
+        theme="dark"
       />
     </div>
   );

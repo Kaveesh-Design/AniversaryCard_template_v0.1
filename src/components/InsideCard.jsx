@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Calendar, Sparkles, RotateCcw } from 'lucide-react';
+import { Calendar, Sparkles } from 'lucide-react';
 import AmbientParticles from './AmbientParticles';
-import { CornerFlourish, OrnateDivider, FloralSprig } from './Ornaments';
+import { OrnateDivider, FloralSprig } from './Ornaments';
 import PhotoCollage from './PhotoCollage';
 import PhotoLightbox from './PhotoLightbox';
 import LoveLetter from './LoveLetter';
@@ -34,7 +34,7 @@ export default function InsideCard({
         overflowX: 'hidden',
       }}
     >
-      {/* Dedicated fixed realistic photographic background (works flawlessly on iOS/Android/Desktop) */}
+      {/* Dedicated fixed realistic candlelit roses photographic background */}
       {backgroundImage && (
         <div className="fixed-bg-layer" aria-hidden="true">
           <img
@@ -51,135 +51,81 @@ export default function InsideCard({
             className="fixed-bg-overlay"
             style={{
               background:
-                'linear-gradient(180deg, rgba(36, 19, 27, 0.38) 0%, rgba(88, 21, 45, 0.32) 48%, rgba(36, 19, 27, 0.56) 100%)',
+                'linear-gradient(180deg, rgba(24, 10, 17, 0.44) 0%, rgba(58, 14, 30, 0.36) 46%, rgba(24, 10, 17, 0.62) 100%)',
             }}
           />
         </div>
       )}
 
       {/* Subtle floating light petals & golden dust */}
-      <AmbientParticles theme="light" intensity="normal" />
+      <AmbientParticles theme="dark" intensity="normal" />
 
-      {/* Top Floating Bar */}
-      <div
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 45,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '12px clamp(16px, 4vw, 34px)',
-          background: 'rgba(36, 19, 27, 0.72)',
-          backdropFilter: 'blur(14px)',
-          borderBottom: '1px solid rgba(212, 175, 55, 0.36)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Heart size={14} fill="#F2C6CC" style={{ color: '#F2C6CC' }} />
-          <span
-            className="font-sans"
-            style={{
-              fontSize: '0.68rem',
-              fontWeight: 600,
-              letterSpacing: '0.24em',
-              textTransform: 'uppercase',
-              color: '#EAD7A1',
-            }}
-          >
-            K&amp;D Moments
-          </span>
-        </div>
-
-        <button
-          type="button"
-          className="btn-luxury"
-          onClick={onReplayOpening}
-          style={{ padding: '7px 16px', fontSize: '0.66rem' }}
-          aria-label="Replay 3D gift box opening"
-        >
-          <RotateCcw size={12} />
-          <span className="hide-xs">Replay Box</span>
-        </button>
-      </div>
-
-      {/* Ornate Luxury Greeting Card Hero */}
+      {/* Frameless Luxury Anniversary Greeting Hero – gold calligraphy floating directly over candlelit roses */}
       <section
         aria-label="Anniversary Greeting Header"
         style={{
           position: 'relative',
           zIndex: 5,
-          maxWidth: 980,
-          margin: 'clamp(22px, 4vw, 42px) auto 0',
-          paddingInline: 16,
+          maxWidth: 920,
+          margin: '0 auto',
+          padding: 'clamp(58px, 10vh, 108px) clamp(20px, 5vw, 48px) clamp(28px, 5vw, 46px)',
+          textAlign: 'center',
         }}
       >
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="card-ornate-frame card-blend"
-          style={{
-            borderRadius: 16,
-            padding: 'clamp(36px, 6vw, 66px) clamp(20px, 5vw, 56px)',
-            textAlign: 'center',
-          }}
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <CornerFlourish position="tl" color="#D4AF37" />
-          <CornerFlourish position="tr" color="#D4AF37" />
-          <CornerFlourish position="bl" color="#D4AF37" />
-          <CornerFlourish position="br" color="#D4AF37" />
-
-          {/* Subtle milestone badge */}
+          {/* Delicate milestone eyebrow */}
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 8,
-              padding: '6px 18px',
-              borderRadius: 999,
-              background: 'rgba(212, 175, 55, 0.16)',
-              border: '1px solid rgba(212, 175, 55, 0.5)',
+              gap: 10,
               marginBottom: 18,
             }}
           >
-            <Sparkles size={12} style={{ color: '#D4AF37' }} />
+            <Sparkles size={13} style={{ color: '#EAD7A1', filter: 'drop-shadow(0 0 8px rgba(212,175,55,0.65))' }} />
             <span
               className="font-sans"
               style={{
-                fontSize: '0.68rem',
+                fontSize: '0.7rem',
                 fontWeight: 500,
-                letterSpacing: '0.2em',
+                letterSpacing: '0.3em',
                 textTransform: 'uppercase',
-                color: '#58152D',
+                color: '#EAD7A1',
+                textShadow: '0 2px 14px rgba(0, 0, 0, 0.75)',
               }}
             >
-              {milestone ? `Celebrating ${milestone} Anniversary` : 'Celebrating Eternal Love'}
+              {milestone ? `Celebrating Our ${milestone} Anniversary` : 'Celebrating Eternal Love'}
             </span>
-            <Sparkles size={12} style={{ color: '#D4AF37' }} />
+            <Sparkles size={13} style={{ color: '#EAD7A1', filter: 'drop-shadow(0 0 8px rgba(212,175,55,0.65))' }} />
           </div>
 
           <h1
-            className="font-script"
+            className="font-script gold-shimmer-text"
             style={{
               margin: '4px 0 0',
-              fontSize: 'clamp(2.9rem, 7vw, 5rem)',
+              fontSize: 'clamp(3.3rem, 8.2vw, 5.8rem)',
               fontWeight: 400,
-              color: '#58152D',
               lineHeight: 1.08,
+              filter: 'drop-shadow(0 6px 24px rgba(0, 0, 0, 0.72))',
             }}
           >
             {cardData.mainHeading || 'Happy Anniversary!'}
           </h1>
 
           <p
-            className="font-display"
+            className="font-serif"
             style={{
-              margin: '8px auto 0',
-              fontSize: 'clamp(1.2rem, 2.8vw, 1.75rem)',
-              color: '#B08D57',
+              margin: '10px auto 0',
+              fontSize: 'clamp(1.35rem, 3.2vw, 2rem)',
+              color: '#F2C6CC',
               fontStyle: 'italic',
-              fontWeight: 500,
+              fontWeight: 400,
+              letterSpacing: '0.04em',
+              textShadow: '0 3px 18px rgba(0, 0, 0, 0.75)',
             }}
           >
             {cardData.subHeading || 'To My Favourite Person'}
@@ -191,27 +137,33 @@ export default function InsideCard({
           <p
             className="font-display"
             style={{
-              margin: '12px auto 0',
-              fontSize: 'clamp(1.1rem, 2.4vw, 1.45rem)',
-              color: '#24131B',
+              margin: '16px auto 0',
+              fontSize: 'clamp(1.2rem, 2.7vw, 1.65rem)',
+              color: '#FFF9F0',
+              fontWeight: 400,
+              letterSpacing: '0.03em',
+              textShadow: '0 3px 18px rgba(0, 0, 0, 0.78)',
             }}
           >
             {milestone ? `Happy ${milestone} Anniversary, ` : 'To '}
-            <span style={{ color: '#A8324A', fontWeight: 600 }}>
+            <span
+              className="gold-shimmer-text"
+              style={{ fontWeight: 600 }}
+            >
               {cardData.recipientName || 'My Love'}
             </span>
-            !
           </p>
 
           <p
             className="font-serif"
             style={{
-              margin: '10px auto 0',
-              maxWidth: 560,
-              fontSize: 'clamp(1.02rem, 2vw, 1.2rem)',
+              margin: '12px auto 0',
+              maxWidth: 580,
+              fontSize: 'clamp(1.1rem, 2.3vw, 1.35rem)',
               fontStyle: 'italic',
-              color: 'rgba(36, 19, 27, 0.82)',
-              lineHeight: 1.6,
+              color: 'rgba(255, 249, 240, 0.92)',
+              lineHeight: 1.65,
+              textShadow: '0 2px 16px rgba(0, 0, 0, 0.8)',
             }}
           >
             “{cardData.tagline || 'To the person who makes every ordinary moment extraordinary.'}”
@@ -224,11 +176,12 @@ export default function InsideCard({
                 marginTop: 22,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 7,
+                gap: 8,
                 fontSize: '0.72rem',
-                letterSpacing: '0.18em',
+                letterSpacing: '0.24em',
                 textTransform: 'uppercase',
-                color: '#B08D57',
+                color: '#EAD7A1',
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.75)',
               }}
             >
               <Calendar size={13} />
@@ -236,13 +189,14 @@ export default function InsideCard({
             </div>
           )}
 
-          {/* Subtle botanical accent */}
+          {/* Subtle botanical gold accent */}
           <FloralSprig
             style={{
-              width: 140,
-              margin: '18px auto 0',
+              width: 148,
+              margin: '20px auto 0',
               display: 'block',
-              opacity: 0.78,
+              opacity: 0.85,
+              filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.45))',
             }}
           />
         </motion.div>
@@ -254,7 +208,7 @@ export default function InsideCard({
         style={{
           position: 'relative',
           zIndex: 5,
-          padding: 'clamp(48px, 7vw, 82px) clamp(14px, 3vw, 28px) clamp(20px, 3vw, 36px)',
+          padding: 'clamp(42px, 6vw, 72px) clamp(14px, 3vw, 28px) clamp(20px, 3vw, 36px)',
           maxWidth: 1180,
           margin: '0 auto',
         }}
@@ -274,7 +228,7 @@ export default function InsideCard({
               letterSpacing: '0.28em',
               textTransform: 'uppercase',
               color: '#EAD7A1',
-              textShadow: '0 2px 10px rgba(0,0,0,0.55)',
+              textShadow: '0 2px 10px rgba(0,0,0,0.65)',
             }}
           >
             Our Scrapbook Collection
@@ -284,10 +238,10 @@ export default function InsideCard({
             className="font-script gold-shimmer-text"
             style={{
               margin: 0,
-              fontSize: 'clamp(2.55rem, 5.6vw, 4rem)',
+              fontSize: 'clamp(2.65rem, 5.8vw, 4.1rem)',
               fontWeight: 400,
               lineHeight: 1.12,
-              filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.6))',
+              filter: 'drop-shadow(0 4px 18px rgba(0,0,0,0.68))',
             }}
           >
             Our Beautiful Memories
@@ -297,10 +251,10 @@ export default function InsideCard({
             style={{
               margin: '8px auto 0',
               maxWidth: 540,
-              fontSize: 'clamp(1rem, 2vw, 1.18rem)',
+              fontSize: 'clamp(1.04rem, 2vw, 1.24rem)',
               fontStyle: 'italic',
-              color: '#FFF9F0',
-              textShadow: '0 2px 12px rgba(0,0,0,0.55)',
+              color: 'rgba(255, 249, 240, 0.92)',
+              textShadow: '0 2px 14px rgba(0,0,0,0.7)',
             }}
           >
             Every picture tells a story, and every story reminds me why I choose you.
@@ -316,7 +270,7 @@ export default function InsideCard({
         />
       </section>
 
-      {/* Loving Message Inside a Beautiful Heart Block */}
+      {/* Frameless Loving Message Inside Delicate Glowing Golden Heart Outline */}
       <div style={{ position: 'relative', zIndex: 5 }}>
         <LoveLetter cardData={cardData} />
       </div>
@@ -333,12 +287,6 @@ export default function InsideCard({
         onClose={() => setLightboxIndex(null)}
         onNavigate={(idx) => setLightboxIndex(idx)}
       />
-
-      <style>{`
-        @media (max-width: 480px) {
-          .hide-xs { display: none; }
-        }
-      `}</style>
     </motion.main>
   );
 }
