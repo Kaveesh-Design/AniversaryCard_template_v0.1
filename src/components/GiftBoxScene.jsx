@@ -125,7 +125,7 @@ function GoldDust({ isOpening }) {
   );
 }
 
-function LuxuryHeartBox({ isOpening, onOpenComplete, onClickBox }) {
+function LuxuryHeartBox({ isOpening, onOpenComplete, onClickBox, isMobile }) {
   const rootRef = useRef();
   const lidRef = useRef();
   const ribbonLeftRef = useRef();
@@ -233,8 +233,8 @@ function LuxuryHeartBox({ isOpening, onOpenComplete, onClickBox }) {
     // 1. Slow zoom towards the box + center its angle
     tl.to(camera.position, {
       x: 0,
-      y: 1.55,
-      z: 4.5,
+      y: isMobile ? 2.1 : 1.55,
+      z: isMobile ? 7.2 : 4.5,
       duration: 1.35,
       ease: 'power2.inOut',
     }, 0);
@@ -333,8 +333,8 @@ function LuxuryHeartBox({ isOpening, onOpenComplete, onClickBox }) {
 
     // 6. Final cinematic zoom toward the glowing heart
     tl.to(camera.position, {
-      y: 1.7,
-      z: 3.3,
+      y: isMobile ? 2.25 : 1.7,
+      z: isMobile ? 5.6 : 3.3,
       duration: 0.95,
       ease: 'power2.in',
     }, 2.15);
@@ -342,16 +342,17 @@ function LuxuryHeartBox({ isOpening, onOpenComplete, onClickBox }) {
     return () => {
       tl.kill();
     };
-  }, [isOpening, camera, onOpenComplete]);
+  }, [isOpening, camera, onOpenComplete, isMobile]);
 
   // Subtle idle float & breathing sheen
   useFrame((state) => {
     const t = state.clock.elapsedTime;
+    const baseScale = isMobile ? 0.68 : 1;
     if (rootRef.current && !isOpening) {
-      rootRef.current.position.y = Math.sin(t * 1.15) * 0.1 + 0.05;
+      rootRef.current.position.y = Math.sin(t * 1.15) * 0.08 + (isMobile ? 0.08 : 0.05);
       rootRef.current.rotation.y = Math.sin(t * 0.48) * 0.24;
       rootRef.current.rotation.x = 0.08 + Math.sin(t * 0.7) * 0.03;
-      const targetScale = hovered ? 1.045 : 1;
+      const targetScale = hovered ? baseScale * 1.045 : baseScale;
       rootRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
     }
     if (risingHeartRef.current && isOpening) {
@@ -544,15 +545,22 @@ class SceneErrorBoundary extends React.Component {
 }
 
 export default function GiftBoxScene({ isOpening, onOpenComplete, onClickBox }) {
-  const isCompact = typeof window !== 'undefined' && window.innerWidth < 640;
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= 640
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 640);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const fallbackUI = (
     <div
       onClick={onClickBox}
       style={{
-        width: 240,
-        height: 220,
-        margin: '0 auto',
+        position: 'absolute',
+        inset: 0,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -560,7 +568,7 @@ export default function GiftBoxScene({ isOpening, onOpenComplete, onClickBox }) 
         filter: 'drop-shadow(0 20px 35px rgba(0,0,0,0.55))',
       }}
     >
-      <svg viewBox="0 0 220 200" width="210" height="190">
+      <svg viewBox="0 0 220 200" width={isMobile ? '155' : '220'} height={isMobile ? '142' : '200'}>
         <defs>
           <linearGradient id="fallbackVelvet" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#7C1E3F" />
@@ -590,33 +598,37 @@ export default function GiftBoxScene({ isOpening, onOpenComplete, onClickBox }) 
     <SceneErrorBoundary fallback={fallbackUI}>
       <div
         style={{
+          position: 'absolute',
+          inset: 0,
           width: '100%',
-          height: isCompact ? '340px' : '430px',
-          position: 'relative',
-          zIndex: 5,
+          height: '100%',
+          zIndex: 4,
+          overflow: 'visible',
         }}
       >
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: [0, 2.35, 6.2], fov: 36 }}
+          camera={{ position: [0, isMobile ? 2.65 : 2.35, isMobile ? 9.2 : 6.8], fov: isMobile ? 40 : 38 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          style={{ width: '100%', height: '100%', display: 'block' }}
         >
-          <ambientLight intensity={0.48} color="#FFF0DC" />
+          <ambientLight intensity={0.52} color="#FFF0DC" />
           <directionalLight
             position={[4, 6.5, 5]}
-            intensity={2.1}
+            intensity={2.2}
             color="#FFF3DC"
             castShadow
             shadow-mapSize={[1024, 1024]}
           />
-          <directionalLight position={[-4, 3, -3]} intensity={1.0} color="#F2C6CC" />
-          <pointLight position={[0, -1.8, 2.6]} intensity={0.9} color="#D4AF37" />
+          <directionalLight position={[-4, 3, -3]} intensity={1.1} color="#F2C6CC" />
+          <pointLight position={[0, -1.8, 2.6]} intensity={1.0} color="#D4AF37" />
 
           <LuxuryHeartBox
             isOpening={isOpening}
             onOpenComplete={onOpenComplete}
             onClickBox={onClickBox}
+            isMobile={isMobile}
           />
           <GoldDust isOpening={isOpening} />
         </Canvas>

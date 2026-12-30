@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { SlidersHorizontal, Heart, Calendar, Sparkles, RotateCcw } from 'lucide-react';
+import { Heart, Calendar, Sparkles, RotateCcw } from 'lucide-react';
 import AmbientParticles from './AmbientParticles';
 import { CornerFlourish, OrnateDivider, FloralSprig } from './Ornaments';
 import PhotoCollage from './PhotoCollage';
@@ -12,10 +12,10 @@ import { ordinalSuffix } from '../config/defaultCard';
 export default function InsideCard({
   cardData,
   photos,
-  onUpdatePhotoMeta,
-  onOpenCustomizer,
   onReplayOpening,
   onHoverSound,
+  backgroundImage,
+  fallbackBackground,
 }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -23,7 +23,7 @@ export default function InsideCard({
 
   return (
     <motion.main
-      className="paper-texture"
+      className="inside-stage"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.9, ease: 'easeOut' }}
@@ -34,6 +34,29 @@ export default function InsideCard({
         overflowX: 'hidden',
       }}
     >
+      {/* Dedicated fixed realistic photographic background (works flawlessly on iOS/Android/Desktop) */}
+      {backgroundImage && (
+        <div className="fixed-bg-layer" aria-hidden="true">
+          <img
+            src={backgroundImage}
+            alt=""
+            className="fixed-bg-img"
+            onError={(e) => {
+              if (fallbackBackground && e.currentTarget.src !== fallbackBackground) {
+                e.currentTarget.src = fallbackBackground;
+              }
+            }}
+          />
+          <div
+            className="fixed-bg-overlay"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(36, 19, 27, 0.38) 0%, rgba(88, 21, 45, 0.32) 48%, rgba(36, 19, 27, 0.56) 100%)',
+            }}
+          />
+        </div>
+      )}
+
       {/* Subtle floating light petals & golden dust */}
       <AmbientParticles theme="light" intensity="normal" />
 
@@ -47,13 +70,13 @@ export default function InsideCard({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '12px clamp(16px, 4vw, 34px)',
-          background: 'rgba(255, 249, 240, 0.86)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid rgba(212, 175, 55, 0.32)',
+          background: 'rgba(36, 19, 27, 0.72)',
+          backdropFilter: 'blur(14px)',
+          borderBottom: '1px solid rgba(212, 175, 55, 0.36)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Heart size={14} fill="#A8324A" style={{ color: '#A8324A' }} />
+          <Heart size={14} fill="#F2C6CC" style={{ color: '#F2C6CC' }} />
           <span
             className="font-sans"
             style={{
@@ -61,35 +84,23 @@ export default function InsideCard({
               fontWeight: 600,
               letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: '#58152D',
+              color: '#EAD7A1',
             }}
           >
             K&amp;D Moments
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button
-            type="button"
-            className="btn-gold-outline"
-            onClick={onReplayOpening}
-            style={{ padding: '7px 14px', fontSize: '0.66rem' }}
-            aria-label="Replay 3D gift box opening"
-          >
-            <RotateCcw size={12} />
-            <span className="hide-xs">Replay Box</span>
-          </button>
-          <button
-            type="button"
-            className="btn-burgundy"
-            onClick={onOpenCustomizer}
-            style={{ padding: '7px 16px', fontSize: '0.66rem' }}
-            aria-label="Open personalization editor"
-          >
-            <SlidersHorizontal size={12} />
-            <span>Personalize</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="btn-luxury"
+          onClick={onReplayOpening}
+          style={{ padding: '7px 16px', fontSize: '0.66rem' }}
+          aria-label="Replay 3D gift box opening"
+        >
+          <RotateCcw size={12} />
+          <span className="hide-xs">Replay Box</span>
+        </button>
       </div>
 
       {/* Ornate Luxury Greeting Card Hero */}
@@ -107,10 +118,9 @@ export default function InsideCard({
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="card-ornate-frame"
+          className="card-ornate-frame card-blend"
           style={{
             borderRadius: 16,
-            background: 'linear-gradient(180deg, rgba(255, 252, 246, 0.95) 0%, rgba(245, 235, 221, 0.85) 100%)',
             padding: 'clamp(36px, 6vw, 66px) clamp(20px, 5vw, 56px)',
             textAlign: 'center',
           }}
@@ -128,7 +138,7 @@ export default function InsideCard({
               gap: 8,
               padding: '6px 18px',
               borderRadius: 999,
-              background: 'rgba(212, 175, 55, 0.14)',
+              background: 'rgba(212, 175, 55, 0.16)',
               border: '1px solid rgba(212, 175, 55, 0.5)',
               marginBottom: 18,
             }}
@@ -200,7 +210,7 @@ export default function InsideCard({
               maxWidth: 560,
               fontSize: 'clamp(1.02rem, 2vw, 1.2rem)',
               fontStyle: 'italic',
-              color: 'rgba(36, 19, 27, 0.78)',
+              color: 'rgba(36, 19, 27, 0.82)',
               lineHeight: 1.6,
             }}
           >
@@ -232,7 +242,7 @@ export default function InsideCard({
               width: 140,
               margin: '18px auto 0',
               display: 'block',
-              opacity: 0.75,
+              opacity: 0.78,
             }}
           />
         </motion.div>
@@ -244,7 +254,7 @@ export default function InsideCard({
         style={{
           position: 'relative',
           zIndex: 5,
-          padding: 'clamp(48px, 7vw, 82px) clamp(14px, 3vw, 28px) clamp(26px, 4vw, 44px)',
+          padding: 'clamp(48px, 7vw, 82px) clamp(14px, 3vw, 28px) clamp(20px, 3vw, 36px)',
           maxWidth: 1180,
           margin: '0 auto',
         }}
@@ -263,20 +273,21 @@ export default function InsideCard({
               fontSize: '0.68rem',
               letterSpacing: '0.28em',
               textTransform: 'uppercase',
-              color: '#B08D57',
+              color: '#EAD7A1',
+              textShadow: '0 2px 10px rgba(0,0,0,0.55)',
             }}
           >
             Our Scrapbook Collection
           </p>
           <h2
             id="memories-heading"
-            className="font-script"
+            className="font-script gold-shimmer-text"
             style={{
               margin: 0,
-              fontSize: 'clamp(2.5rem, 5.5vw, 3.85rem)',
+              fontSize: 'clamp(2.55rem, 5.6vw, 4rem)',
               fontWeight: 400,
-              color: '#58152D',
               lineHeight: 1.12,
+              filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.6))',
             }}
           >
             Our Beautiful Memories
@@ -288,7 +299,8 @@ export default function InsideCard({
               maxWidth: 540,
               fontSize: 'clamp(1rem, 2vw, 1.18rem)',
               fontStyle: 'italic',
-              color: 'rgba(36, 19, 27, 0.76)',
+              color: '#FFF9F0',
+              textShadow: '0 2px 12px rgba(0,0,0,0.55)',
             }}
           >
             Every picture tells a story, and every story reminds me why I choose you.
@@ -300,14 +312,13 @@ export default function InsideCard({
         <PhotoCollage
           photos={photos}
           onSelectPhoto={(index) => setLightboxIndex(index)}
-          onUpdatePhotoMeta={onUpdatePhotoMeta}
           onHoverSound={onHoverSound}
         />
       </section>
 
-      {/* Personal Love Letter Section */}
+      {/* Loving Message Inside a Beautiful Heart Block */}
       <div style={{ position: 'relative', zIndex: 5 }}>
-        <LoveLetter cardData={cardData} onEditClick={onOpenCustomizer} />
+        <LoveLetter cardData={cardData} />
       </div>
 
       {/* Emotional Closing Section & Subtle Branding Footer */}

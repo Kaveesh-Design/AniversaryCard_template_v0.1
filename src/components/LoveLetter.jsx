@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Feather, Heart } from 'lucide-react';
-import { CornerFlourish, OrnateDivider } from './Ornaments';
+import { OrnateDivider, GoldHeartSticker } from './Ornaments';
 
-export default function LoveLetter({ cardData, onEditClick }) {
+export default function LoveLetter({ cardData }) {
   const paragraphs = (cardData.loveLetter || '')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
@@ -14,8 +14,8 @@ export default function LoveLetter({ cardData, onEditClick }) {
       aria-labelledby="love-letter-heading"
       style={{
         position: 'relative',
-        padding: 'clamp(42px, 6vw, 72px) 16px',
-        maxWidth: 780,
+        padding: 'clamp(40px, 6vw, 76px) 12px clamp(52px, 7vw, 88px)',
+        maxWidth: 920,
         margin: '0 auto',
       }}
     >
@@ -24,33 +24,34 @@ export default function LoveLetter({ cardData, onEditClick }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.75 }}
-        style={{ textAlign: 'center', marginBottom: 28 }}
+        style={{ textAlign: 'center', marginBottom: 16 }}
       >
         <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
-            color: '#B08D57',
+            color: '#EAD7A1',
             fontFamily: 'var(--font-sans)',
             fontSize: '0.68rem',
             letterSpacing: '0.26em',
             textTransform: 'uppercase',
             marginBottom: 8,
+            textShadow: '0 2px 10px rgba(0, 0, 0, 0.55)',
           }}
         >
-          <Feather size={13} /> Handwritten Note
+          <Feather size={13} /> From My Heart
         </div>
 
         <h2
           id="love-letter-heading"
-          className="font-script"
+          className="font-script gold-shimmer-text"
           style={{
             margin: 0,
-            fontSize: 'clamp(2.3rem, 5vw, 3.35rem)',
+            fontSize: 'clamp(2.35rem, 5.2vw, 3.6rem)',
             fontWeight: 400,
-            color: '#58152D',
             lineHeight: 1.15,
+            filter: 'drop-shadow(0 4px 16px rgba(0, 0, 0, 0.6))',
           }}
         >
           A Little Something From My Heart
@@ -58,128 +59,131 @@ export default function LoveLetter({ cardData, onEditClick }) {
         <OrnateDivider color="#D4AF37" />
       </motion.div>
 
-      <motion.article
-        initial={{ opacity: 0, y: 28, scale: 0.98 }}
+      {/* True Sculpted Heart Block – responsive & properly shaped on desktop AND mobile */}
+      <motion.div
+        initial={{ opacity: 0, y: 28, scale: 0.94 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="letter-paper"
-        style={{
-          borderRadius: 12,
-          padding: 'clamp(34px, 6vw, 58px) clamp(24px, 6vw, 58px)',
-        }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="heart-letter-wrapper"
       >
-        <CornerFlourish position="tl" color="#D4AF37" />
-        <CornerFlourish position="tr" color="#D4AF37" />
-        <CornerFlourish position="bl" color="#D4AF37" />
-        <CornerFlourish position="br" color="#D4AF37" />
-
-        {/* Salutation */}
-        <motion.p
-          initial={{ opacity: 0, x: -10 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="font-script"
+        {/* Subtle floating golden heart accents around the heart frame */}
+        <GoldHeartSticker
+          size={24}
           style={{
-            margin: '0 0 22px',
-            fontSize: 'clamp(1.85rem, 3.5vw, 2.3rem)',
-            color: '#58152D',
+            position: 'absolute',
+            top: '6%',
+            left: '12%',
+            zIndex: 4,
+            opacity: 0.9,
+            transform: 'rotate(-16deg)',
+            filter: 'drop-shadow(0 4px 10px rgba(212, 175, 55, 0.45))',
           }}
-        >
-          Dearest {cardData.recipientName || 'My Love'},
-        </motion.p>
-
-        {/* Animated paragraph-by-paragraph writing reveal */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          {paragraphs.map((para, i) => (
-            <motion.p
-              key={i}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.72, delay: 0.15 + i * 0.14 }}
-              className="font-serif"
-              style={{
-                margin: 0,
-                fontSize: 'clamp(1.08rem, 2.1vw, 1.28rem)',
-                lineHeight: 1.85,
-                color: '#24131B',
-                fontStyle: 'italic',
-                whiteSpace: 'pre-line',
-              }}
-            >
-              {para}
-            </motion.p>
-          ))}
-        </div>
-
-        {/* Sign-off & wax seal */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+        />
+        <GoldHeartSticker
+          size={20}
           style={{
-            marginTop: 34,
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: 16,
+            position: 'absolute',
+            top: '10%',
+            right: '13%',
+            zIndex: 4,
+            opacity: 0.85,
+            transform: 'rotate(18deg)',
+            filter: 'drop-shadow(0 4px 10px rgba(212, 175, 55, 0.45))',
           }}
+        />
+
+        {/* Real glassmorphic SVG heart silhouette + luminous double gold border */}
+        <svg
+          className="heart-letter-svg"
+          viewBox="0 0 800 720"
+          preserveAspectRatio="none"
+          aria-hidden="true"
         >
-          <div>
-            <p
-              className="font-serif"
-              style={{ margin: 0, fontSize: '1.05rem', color: '#B08D57', fontStyle: 'italic' }}
-            >
-              With all my love,
-            </p>
-            <p
-              className="font-script"
-              style={{
-                margin: '4px 0 0',
-                fontSize: '2.15rem',
-                color: '#58152D',
-                lineHeight: 1.1,
-              }}
-            >
-              {cardData.senderName || 'Your Love'}
-            </p>
+          <defs>
+            <radialGradient id="heartBlockFill" cx="50%" cy="44%" r="60%">
+              <stop offset="0%" stopColor="rgba(255, 249, 240, 0.9)" />
+              <stop offset="50%" stopColor="rgba(248, 228, 232, 0.82)" />
+              <stop offset="82%" stopColor="rgba(148, 32, 62, 0.74)" />
+              <stop offset="100%" stopColor="rgba(88, 21, 45, 0.82)" />
+            </radialGradient>
+            <linearGradient id="heartGoldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#EAD7A1" />
+              <stop offset="35%" stopColor="#D4AF37" />
+              <stop offset="68%" stopColor="#FFF0C8" />
+              <stop offset="100%" stopColor="#B08D57" />
+            </linearGradient>
+            <filter id="heartSoftGlow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="18" stdDeviation="20" floodColor="#58152D" floodOpacity="0.24" />
+              <feDropShadow dx="0" dy="0" stdDeviation="12" floodColor="#D4AF37" floodOpacity="0.34" />
+            </filter>
+          </defs>
+
+          <path
+            d="M400 702 C356 664 26 438 26 214 C26 92 126 16 244 16 C318 16 372 56 400 112 C428 56 482 16 556 16 C674 16 774 92 774 214 C774 438 444 664 400 702 Z"
+            fill="url(#heartBlockFill)"
+            stroke="url(#heartGoldBorder)"
+            strokeWidth="4.2"
+            filter="url(#heartSoftGlow)"
+          />
+
+          <path
+            d="M400 672 C360 638 54 426 54 218 C54 110 140 42 246 42 C312 42 364 80 400 134 C436 80 488 42 554 42 C660 42 746 110 746 218 C746 426 440 638 400 672 Z"
+            fill="none"
+            stroke="rgba(212, 175, 55, 0.56)"
+            strokeWidth="1.4"
+            strokeDasharray="6 6"
+          />
+        </svg>
+
+        {/* Loving message strictly contained inside the heart's safe inner region */}
+        <article className="heart-letter-content">
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.1 }}
+            className="font-script heart-letter-salutation"
+          >
+            Dearest {cardData.recipientName || 'My Love'},
+          </motion.p>
+
+          <div className="heart-letter-paragraphs">
+            {paragraphs.map((para, i) => (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.65, delay: 0.12 + i * 0.08 }}
+                className="font-serif"
+                style={{
+                  margin: 0,
+                  fontStyle: 'italic',
+                  color: '#24131B',
+                  whiteSpace: 'pre-line',
+                }}
+              >
+                {para}
+              </motion.p>
+            ))}
           </div>
 
-          {/* Wax seal decoration */}
-          <div
-            aria-hidden="true"
-            style={{
-              width: 62,
-              height: 62,
-              borderRadius: '50%',
-              background: 'radial-gradient(circle at 35% 30%, #C4465F, #A8324A 52%, #58152D 100%)',
-              border: '2px solid rgba(234, 215, 161, 0.72)',
-              boxShadow: '0 6px 16px rgba(88, 21, 45, 0.32), inset 0 2px 5px rgba(255, 249, 240, 0.25)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#EAD7A1',
-            }}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.75, delay: 0.35 }}
+            className="heart-letter-signoff"
           >
-            <Heart size={22} fill="#EAD7A1" />
-          </div>
-        </motion.div>
-
-        <div style={{ textAlign: 'center', marginTop: 26 }}>
-          <button
-            type="button"
-            onClick={onEditClick}
-            className="btn-gold-outline"
-            style={{ fontSize: '0.68rem', padding: '7px 16px' }}
-          >
-            Edit This Letter
-          </button>
-        </div>
-      </motion.article>
+            <p className="font-serif heart-signoff-label">With all my love,</p>
+            <p className="font-script heart-signoff-name">{cardData.senderName || 'Your Love'}</p>
+            <div className="heart-wax-seal" aria-hidden="true">
+              <Heart size={12} fill="#EAD7A1" />
+            </div>
+          </motion.div>
+        </article>
+      </motion.div>
     </section>
   );
 }

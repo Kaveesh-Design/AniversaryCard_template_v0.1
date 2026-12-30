@@ -13,7 +13,8 @@ export default function ClosingSection({ cardData, onReplayOpening }) {
         padding: 'clamp(64px, 10vw, 108px) 20px clamp(36px, 5vw, 52px)',
         textAlign: 'center',
         background:
-          'radial-gradient(ellipse at 50% 45%, rgba(168, 50, 74, 0.28) 0%, rgba(88, 21, 45, 0.94) 55%, #24131B 100%)',
+          'radial-gradient(ellipse at 50% 45%, rgba(168, 50, 74, 0.32) 0%, rgba(88, 21, 45, 0.86) 55%, rgba(36, 19, 27, 0.94) 100%)',
+        backdropFilter: 'blur(6px)',
         color: '#FFF9F0',
         borderTop: '2px solid rgba(212, 175, 55, 0.55)',
         overflow: 'hidden',

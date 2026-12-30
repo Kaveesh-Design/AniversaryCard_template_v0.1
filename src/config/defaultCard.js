@@ -87,7 +87,7 @@ function makeFallbackArt({ bg1, bg2, accent, title, motif }) {
 export const SAMPLE_PHOTOS = [
   {
     id: 'memory-1',
-    url: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=82',
+    url: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85',
     fallbackUrl: makeFallbackArt({
       bg1: '#58152D',
       bg2: '#24131B',
@@ -100,7 +100,7 @@ export const SAMPLE_PHOTOS = [
   },
   {
     id: 'memory-2',
-    url: 'https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=900&q=82',
+    url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85',
     fallbackUrl: makeFallbackArt({
       bg1: '#6E223B',
       bg2: '#3A1424',
@@ -113,7 +113,7 @@ export const SAMPLE_PHOTOS = [
   },
   {
     id: 'memory-3',
-    url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=82',
+    url: 'https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1000&q=85',
     fallbackUrl: makeFallbackArt({
       bg1: '#481728',
       bg2: '#24131B',
@@ -126,7 +126,7 @@ export const SAMPLE_PHOTOS = [
   },
   {
     id: 'memory-4',
-    url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=82',
+    url: 'https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=1000&q=85',
     fallbackUrl: makeFallbackArt({
       bg1: '#24131B',
       bg2: '#58152D',
@@ -139,7 +139,7 @@ export const SAMPLE_PHOTOS = [
   },
   {
     id: 'memory-5',
-    url: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=82',
+    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85',
     fallbackUrl: makeFallbackArt({
       bg1: '#622337',
       bg2: '#2D141F',
@@ -152,7 +152,7 @@ export const SAMPLE_PHOTOS = [
   },
   {
     id: 'memory-6',
-    url: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=82',
+    url: 'https://images.unsplash.com/photo-1501901609772-df0848060b33?auto=format&fit=crop&w=1000&q=85',
     fallbackUrl: makeFallbackArt({
       bg1: '#4A182B',
       bg2: '#24131B',

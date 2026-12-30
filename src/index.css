@@ -389,10 +389,52 @@ body {
   background: linear-gradient(90deg, transparent, var(--champagne-gold), transparent);
 }
 
+/* Dedicated fixed photographic background layer (fixes mobile background-attachment bugs) */
+.fixed-bg-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fixed-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.02);
+}
+
+.fixed-bg-overlay {
+  position: absolute;
+  inset: 0;
+}
+
 .card-ornate-frame {
   position: relative;
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  box-shadow: inset 0 0 0 6px rgba(255, 249, 240, 0.55), inset 0 0 0 7px rgba(176, 141, 87, 0.26), var(--shadow-card);
+  border: 1.2px solid rgba(212, 175, 55, 0.62);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 249, 240, 0.28),
+    inset 0 0 0 7px rgba(212, 175, 55, 0.34),
+    0 24px 60px rgba(36, 19, 27, 0.16),
+    0 0 36px rgba(212, 175, 55, 0.18);
+}
+
+.card-blend {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255, 249, 240, 0.86) 0%,
+      rgba(248, 232, 234, 0.78) 46%,
+      rgba(138, 29, 58, 0.68) 82%,
+      rgba(88, 21, 45, 0.78) 100%
+    );
+  backdrop-filter: blur(16px) saturate(122%);
+  -webkit-backdrop-filter: blur(16px) saturate(122%);
 }
 
 .corner-flourish {
@@ -420,27 +462,43 @@ body {
 
 .polaroid-frame {
   position: relative;
-  background: linear-gradient(165deg, #FFFCF7 0%, #FBF3E7 100%);
-  padding: 12px 12px 46px 12px;
-  border-radius: 4px;
-  border: 1px solid rgba(212, 175, 55, 0.52);
-  box-shadow: var(--shadow-polaroid);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.35s ease;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 252, 247, 0.88) 0%,
+    rgba(248, 238, 224, 0.8) 100%
+  );
+  backdrop-filter: blur(10px) saturate(118%);
+  -webkit-backdrop-filter: blur(10px) saturate(118%);
+  padding: 13px 13px 48px 13px;
+  border-radius: 6px;
+  border: 1.2px solid rgba(212, 175, 55, 0.68);
+  box-shadow:
+    0 18px 40px rgba(24, 10, 17, 0.28),
+    0 4px 12px rgba(24, 10, 17, 0.16),
+    0 0 22px rgba(212, 175, 55, 0.18);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.35s ease, background 0.35s ease;
   cursor: pointer;
 }
 
 .polaroid-frame::after {
   content: '';
   position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  border-radius: 2px;
+  inset: 5px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 3px;
   pointer-events: none;
 }
 
 .polaroid-frame:hover {
-  box-shadow: var(--shadow-polaroid-hover);
-  border-color: var(--champagne-gold);
+  box-shadow:
+    0 28px 60px rgba(24, 10, 17, 0.38),
+    0 0 34px rgba(212, 175, 55, 0.34);
+  border-color: #EAD7A1;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 252, 247, 0.96) 0%,
+    rgba(251, 243, 231, 0.92) 100%
+  );
 }
 
 .polaroid-photo-wrap {
@@ -604,7 +662,127 @@ body {
   transform: scale(1.01);
 }
 
-/* Love letter lines */
+/* ==========================================================
+   Heart-Shaped Loving Message Block (Desktop & Mobile)
+   ========================================================== */
+.heart-letter-wrapper {
+  position: relative;
+  width: min(100%, 790px);
+  margin: 12px auto 0;
+  aspect-ratio: 800 / 720;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13% 14% 19%;
+}
+
+.heart-letter-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart-letter-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 470px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heart-letter-salutation {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  color: #58152D;
+  line-height: 1.1;
+}
+
+.heart-letter-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: clamp(0.84rem, 1.45vw, 1.02rem);
+  line-height: 1.54;
+}
+
+.heart-letter-signoff {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.heart-signoff-label {
+  margin: 0;
+  font-size: clamp(0.82rem, 1.3vw, 0.96rem);
+  color: #B08D57;
+  font-style: italic;
+}
+
+.heart-signoff-name {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  color: #58152D;
+  line-height: 1.08;
+}
+
+.heart-wax-seal {
+  margin-top: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #C4465F, #A8324A 52%, #58152D 100%);
+  border: 1.5px solid rgba(234, 215, 161, 0.85);
+  box-shadow: 0 4px 12px rgba(88, 21, 45, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #EAD7A1;
+}
+
+@media (max-width: 680px) {
+  .heart-letter-wrapper {
+    width: calc(100% + 8px);
+    margin-left: -4px;
+    aspect-ratio: auto;
+    min-height: 440px;
+    padding: 76px 50px 88px;
+  }
+  .heart-letter-content {
+    max-width: 82%;
+  }
+  .heart-letter-salutation {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+  }
+  .heart-letter-paragraphs {
+    font-size: 0.7rem;
+    line-height: 1.38;
+    gap: 6px;
+  }
+  .heart-letter-signoff {
+    margin-top: 8px;
+  }
+  .heart-signoff-label {
+    font-size: 0.68rem;
+  }
+  .heart-signoff-name {
+    font-size: 1.25rem;
+  }
+  .heart-wax-seal {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Love letter lines (legacy fallback) */
 .letter-paper {
   position: relative;
   background:
@@ -614,9 +792,10 @@ body {
       transparent 39px,
       rgba(176, 141, 87, 0.14) 40px
     ),
-    linear-gradient(180deg, #FFFCF6 0%, #F7EFE2 100%);
+    linear-gradient(180deg, rgba(255, 252, 246, 0.8) 0%, rgba(247, 239, 226, 0.72) 100%);
   box-shadow: var(--shadow-card);
   border: 1px solid rgba(212, 175, 55, 0.48);
+  backdrop-filter: blur(8px);
 }
 
 /* Responsive Adjustments */

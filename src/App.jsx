@@ -2,16 +2,15 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import FrontPage from './components/FrontPage';
 import InsideCard from './components/InsideCard';
-import PersonalizationPanel from './components/PersonalizationPanel';
 import MusicControl from './components/MusicControl';
 import { DEFAULT_CARD_DATA, SAMPLE_PHOTOS } from './config/defaultCard';
 import { musicEngine } from './utils/musicEngine';
+import luxuryBg from './assets/backgrounds/luxury-bg.jpg';
 
 export default function App() {
   const [view, setView] = useState('front'); // 'front' | 'inside'
-  const [cardData, setCardData] = useState(DEFAULT_CARD_DATA);
-  const [photos, setPhotos] = useState(SAMPLE_PHOTOS);
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+  const [cardData] = useState(DEFAULT_CARD_DATA);
+  const [photos] = useState(SAMPLE_PHOTOS);
 
   // Audio state
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
@@ -22,21 +21,6 @@ export default function App() {
     return () => {
       musicEngine.pause();
     };
-  }, []);
-
-  const handleFieldChange = useCallback((field, value) => {
-    setCardData((prev) => ({ ...prev, [field]: value }));
-  }, []);
-
-  const handleUpdatePhotoMeta = useCallback((photoId, patch) => {
-    setPhotos((prev) =>
-      prev.map((p) => (p.id === photoId ? { ...p, ...patch } : p))
-    );
-  }, []);
-
-  const handleResetDefaults = useCallback(() => {
-    setPhotos(SAMPLE_PHOTOS);
-    setCardData(DEFAULT_CARD_DATA);
   }, []);
 
   const handleStartOpen = useCallback(async () => {
@@ -51,7 +35,6 @@ export default function App() {
   }, []);
 
   const handleReplayOpening = useCallback(() => {
-    setIsCustomizerOpen(false);
     setView('front');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -92,6 +75,7 @@ export default function App() {
           >
             <FrontPage
               cardData={cardData}
+              backgroundImage={luxuryBg}
               onStartOpen={handleStartOpen}
               onOpenComplete={handleOpenComplete}
             />
@@ -107,25 +91,13 @@ export default function App() {
             <InsideCard
               cardData={cardData}
               photos={photos}
-              onUpdatePhotoMeta={handleUpdatePhotoMeta}
-              onOpenCustomizer={() => setIsCustomizerOpen(true)}
+              backgroundImage={luxuryBg}
               onReplayOpening={handleReplayOpening}
               onHoverSound={handleHoverSound}
             />
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Slide-over Live Personalization Panel */}
-      <PersonalizationPanel
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-        cardData={cardData}
-        onChangeField={handleFieldChange}
-        photos={photos}
-        onUpdatePhotoMeta={handleUpdatePhotoMeta}
-        onResetDefaults={handleResetDefaults}
-      />
 
       {/* Persistent Floating Music Control */}
       <MusicControl

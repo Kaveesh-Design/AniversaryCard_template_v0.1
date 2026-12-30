@@ -52,7 +52,6 @@ function getCanvasHeight(count) {
 export default function PhotoCollage({
   photos,
   onSelectPhoto,
-  onUpdatePhotoMeta,
   onHoverSound,
 }) {
   const [activeId, setActiveId] = useState(null);
@@ -189,33 +188,19 @@ export default function PhotoCollage({
             gap: 6,
           }}
         >
-          <input
-            type="text"
-            value={photo.caption}
-            onClick={(e) => e.stopPropagation()}
-            onChange={(e) => onUpdatePhotoMeta(photo.id, { caption: e.target.value })}
-            placeholder="Write a caption…"
-            aria-label={`Edit caption for photo ${index + 1}`}
+          <span
             style={{
-              width: '100%',
-              background: 'transparent',
-              border: 'none',
-              borderBottom: '1px solid transparent',
               fontFamily: 'var(--font-script)',
               fontSize: isHero ? '1.35rem' : '1.12rem',
               color: '#58152D',
-              padding: 0,
-              outline: 'none',
-              cursor: 'text',
               lineHeight: 1.15,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
             }}
-            onFocus={(e) => {
-              e.target.style.borderBottomColor = 'rgba(212, 175, 55, 0.7)';
-            }}
-            onBlur={(e) => {
-              e.target.style.borderBottomColor = 'transparent';
-            }}
-          />
+          >
+            {photo.caption || 'Forever Memory'}
+          </span>
           {photo.date && (
             <span
               className="font-sans"
@@ -350,9 +335,10 @@ export default function PhotoCollage({
                 alignItems: 'center',
                 gap: 10,
                 margin: 0,
-                fontSize: 'clamp(1.6rem, 3vw, 2.15rem)',
-                color: '#A8324A',
+                fontSize: 'clamp(1.65rem, 3.2vw, 2.25rem)',
+                color: '#F2C6CC',
                 transform: 'rotate(-1.2deg)',
+                textShadow: '0 2px 14px rgba(0, 0, 0, 0.6)',
               }}
             >
               <span>“These little moments are my biggest treasures.”</span>
@@ -362,9 +348,10 @@ export default function PhotoCollage({
               style={{
                 margin: '6px 0 0',
                 fontSize: '0.68rem',
-                letterSpacing: '0.12em',
+                letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: 'rgba(176, 141, 87, 0.85)',
+                color: 'rgba(234, 215, 161, 0.85)',
+                textShadow: '0 1px 8px rgba(0, 0, 0, 0.5)',
               }}
             >
               Click any photo to view fullscreen
